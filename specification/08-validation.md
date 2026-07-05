@@ -37,7 +37,7 @@ Data is invalid when:
 - The CSV header does not exactly match schema columns and stored computed fields.
 - A row has too few or too many fields.
 - A value cannot be parsed as its declared type.
-- A required column contains null.
+- A required column contains null, including an unquoted empty CSV field.
 - A declared primary key value is null.
 - A stored computed field does not match its expression.
 

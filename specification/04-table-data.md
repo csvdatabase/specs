@@ -24,19 +24,25 @@ CSV columns must appear in schema order. Readers must reject CSV headers that do
 
 ## Nulls
 
-An empty CSV field represents null only when the column is not required.
+All column types are nullable unless the column is listed in `required` or is part of a declared primary key.
+
+For a nullable column, an unquoted empty CSV field represents null, regardless of the column's declared type.
+
+Writers must serialize null as an unquoted empty CSV field.
 
 ```csv
 id,end_time
 s_001,
 ```
 
-An empty string value must be quoted:
+An empty string is not null. It must be quoted and must still be valid for the declared column type:
 
 ```csv
 id,note
 s_001,""
 ```
+
+When a writer receives an explicit null value for a nullable column, that explicit null must be preserved as null and must not be replaced by a default value.
 
 ## Example
 

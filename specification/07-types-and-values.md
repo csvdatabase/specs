@@ -4,6 +4,16 @@ CSDB v1 defines a broad type registry inspired by PostgreSQL and SQLite. Types d
 
 Every value is serialized as text inside CSV.
 
+## Nullability
+
+Nullability is a property of a column value, not a separate serialized form for each type.
+
+Unless a column is listed in `required` or is part of a declared primary key, any declared type may store null.
+
+In CSV data, null is represented by an unquoted empty field. A quoted empty field is a non-null empty string and must validate according to the declared type.
+
+The canonical `null` type is a separate null-only column type. It is reserved for columns whose only valid value is null.
+
 ## Type Registry
 
 Each row starts with the canonical CSDB type name. Equivalent database spellings are shown in parentheses. Writers should preserve the exact spelling used in the schema, but libraries should normalize aliases to the canonical type internally.
