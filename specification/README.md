@@ -1,25 +1,8 @@
-# CSDB v1 Specification
+# CSDB Specification
 
-CSDB is a single-file, multi-table, text database format. It stores human-authored database metadata, table schemas, and CSV table data, plus optional machine-readable indexes and caches at the bottom of the file.
+## Chapters
 
-## Required Sections
-
-Every CSDB file starts with:
-
-```text
---- csdb
-```
-
-Each table then has two required human sections:
-
-```text
---- table:<table_name>:schema
---- table:<table_name>:data
-```
-
-Machine sections are optional. When machine indexing is enabled, machine sections must appear at the bottom of the file.
-
-## Specification Files
+The specification structure includes files outlining the following sections:
 
 - [File Structure](01-file-structure.md)
 - [Database Section](02-database-section.md)

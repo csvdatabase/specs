@@ -1,24 +1,16 @@
-# csdb
-A Comma Separated Database (CSDB) is a human-readable, text-based database format that can be used both as a portable exchange format and as a lightweight database backend
+# CSDB Specification
 
-## Format Specification
+> **Start here:** Project-wide information, planning, and community resources
+> live in the [main CSDB repository](https://github.com/csvdatabase/csdb).
 
-This repository defines the CSDB file format: section layout, schema metadata, type rules, validation behavior, CSV data storage, and optional machine-readable indexes.
+## Introduction
 
-## Implementations
+This repository contains the official CSDB specification, defining how schemas and relational CSV data are structured and stored together in a single human-readable text file.
 
-Database server behavior will be implemented by separate libraries and runtimes for popular programming languages. Those implementations should follow this specification while providing language-native APIs, query support, authentication, and operational behavior.
+[Read the CSDB specification](specification/README.md).
 
-## Goals
+## Development
 
-- Human-readable and editable.
-- Git-friendly text storage.
-- One file per database.
-- Multiple relational tables per file.
-- Portable table schemas and values.
-- Fast lookup through optional machine indexes.
-- Relationships through foreign keys.
-- Structured comments that survive parsing.
-- Database server behavior.
-- Authentication or permissions.
-- A query language.
+The specification is written in Markdown and has no build step. Edit the relevant
+file in `specification/` and keep terminology and examples consistent across all
+chapters.
