@@ -1,0 +1,18 @@
+name: Rebuild matching documentation
+on:
+  push:
+    branches: [main, 'v[0-9]+']
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch documentation build on the same branch
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_WORKFLOW_TOKEN }}
+          DOCS_BRANCH: ${{ github.ref_name }}
+        run: >-
+          gh api --method POST
+          repos/csvdatabase/documentation/actions/workflows/ci.yml/dispatches
+          -f ref="$DOCS_BRANCH"
