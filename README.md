@@ -17,3 +17,7 @@ The specification is written in Markdown and has no build step. Edit the relevan
 `bash scripts/upsert-branch.sh v1` creates or updates and pushes a major branch. Documentation clones this repo during build and renders `specification/` from the exact matching branch (`main` → `main`, `v1` → `v1`).
 
 `.github/workflows/rebuild-docs.yml` triggers the matching documentation build on every push to `main` or `v<number>`. Set `DOCS_WORKFLOW_TOKEN` to a token with Actions write access to `csvdatabase/documentation`. The matching documentation branch must already contain its `ci.yml` workflow.
+
+## Releasing
+
+See [Releasing](RELEASING.md) for the standard release commands and version checks.
